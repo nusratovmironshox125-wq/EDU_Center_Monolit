@@ -1,0 +1,18 @@
+# Helper services for local development. PostgreSQL runs on your computer (database "edu_center").
+#   docker compose up -d
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: edu-center-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  # Catches every email the app sends: open http://localhost:8025
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    container_name: edu-center-mailhog
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    restart: unless-stopped

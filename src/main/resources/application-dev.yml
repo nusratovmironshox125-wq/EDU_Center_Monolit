@@ -1,0 +1,24 @@
+# Local run from IntelliJ IDEA: PostgreSQL on this computer, Redis and MailHog from "docker compose up -d".
+# Secrets are read from the .env file in the project root (the run configuration starts in the project root).
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  # MailHog from docker-compose.yml catches every email (http://localhost:8025).
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+
+educenter:
+  jwt:
+    secret: ${JWT_SECRET}
+  demo:
+    # Fills an empty database with demo teachers, students, parents, groups and enrollments (Faker).
+    enabled: ${DEMO_DATA:true}
+    password: ${DEMO_PASSWORD:}
+
+logging:
+  level:
+    uz.educenter: DEBUG

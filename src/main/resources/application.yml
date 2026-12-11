@@ -1,0 +1,197 @@
+server:
+  port: 8080
+  shutdown: graceful
+
+spring:
+  application:
+    name: edu-center
+  autoconfigure:
+    # Users come from the JWT only; no in-memory user with a generated password.
+    exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+  threads:
+    virtual:
+      enabled: true
+  task:
+    scheduling:
+      shutdown:
+        await-termination: true
+        await-termination-period: 10s
+  servlet:
+    multipart:
+      # Videos are the largest uploads (NFR-09); smaller limits are checked per kind (UploadPolicy).
+      max-file-size: 500MB
+      max-request-size: 501MB
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:edu_center}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2s
+  cache:
+    type: redis
+  # FreeMarker renders emails and payment receipts (not web pages, so no view resolver).
+  freemarker:
+    enabled: false
+    template-loader-path: classpath:/freemarker/
+    settings:
+      recognize_standard_file_extensions: true
+      template_exception_handler: rethrow
+
+educenter:
+  logging:
+    # Service calls slower than this are logged as warnings (SlowServiceCallAspect).
+    slow-call-threshold: 300ms
+  security:
+    public-paths:
+      - /api/v1/auth/login
+      - /api/v1/auth/refresh
+    allowed-origins:
+      - ${FRONTEND_ORIGIN:http://localhost:3000}
+  jwt:
+    issuer: edu-center
+    access-token-ttl: 15m
+    refresh-token-ttl: 7d
+    secret: ${JWT_SECRET:}
+  storage:
+    root: ${STORAGE_ROOT:uploads}
+    signing-secret: ${STORAGE_SIGNING_SECRET:${educenter.jwt.secret}}
+  seed:
+    admin:
+      full-name: Admin
+      phone: "+998900000001"
+      email: admin@educenter.uz
+      password: ${SEED_ADMIN_PASSWORD:}
+  attendance:
+    # BR-07: a LATE mark counts as this share of a PRESENT mark.
+    late-weight: 0.5
+  learning:
+    max-submission-size: 20MB
+    allowed-content-types:
+      - application/pdf
+      - application/zip
+      - application/msword
+      - application/vnd.openxmlformats-officedocument.wordprocessingml.document
+      - application/vnd.ms-excel
+      - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+      - application/vnd.openxmlformats-officedocument.presentationml.presentation
+      - text/plain
+      - image/png
+      - image/jpeg
+    quiz-auto-submit-delay: 30s
+  media:
+    zone: Asia/Tashkent
+    max-material-size: 50MB
+    max-video-size: 500MB
+    stream-url-ttl: 10m
+    progress-flush-delay: 1m
+    progress-flush-enabled: true
+    completion-percent: 90
+    material-content-types:
+      - application/pdf
+      - application/msword
+      - application/vnd.openxmlformats-officedocument.wordprocessingml.document
+      - application/vnd.ms-powerpoint
+      - application/vnd.openxmlformats-officedocument.presentationml.presentation
+      - application/vnd.ms-excel
+      - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+      - application/zip
+      - text/plain
+      - image/png
+      - image/jpeg
+    video-content-types:
+      - video/mp4
+      - video/webm
+      - video/quicktime
+    external-video-hosts:
+      - youtube.com
+      - www.youtube.com
+      - m.youtube.com
+      - youtu.be
+      - vimeo.com
+      - www.vimeo.com
+      - player.vimeo.com
+  billing:
+    zone: Asia/Tashkent
+    due-day: 10
+    monthly-charge-cron: "0 5 0 1 * *"
+    status-cron: "0 30 0 * * *"
+  insight:
+    zone: Asia/Tashkent
+    # BR-07: a LATE mark counts as this share of a lesson.
+    late-weight: 0.5
+    risk-cron: "0 0 6 * * MON"
+    risk-enabled: true
+    dashboard-cache-ttl: 5m
+    # Risk radar (TZ 2.2.1). Points are starting values.
+    risk:
+      consecutive-absences:
+        warn-count: 2
+        warn-points: 15
+        high-count: 3
+        high-points: 30
+      attendance-rate:
+        window-days: 30
+        warn-below: 80
+        warn-points: 10
+        high-below: 60
+        high-points: 20
+      grade-trend:
+        window: 3
+        warn-drop: 10
+        warn-points: 15
+        high-drop: 20
+        high-points: 25
+      debt:
+        warn-days: 7
+        warn-points: 10
+        high-days: 30
+        high-points: 20
+      video:
+        inactive-days: 14
+        points: 10
+      missed-assignments:
+        min-count: 2
+        points: 15
+      yellow-from: 30
+      red-from: 60
+  notification:
+    zone: Asia/Tashkent
+    executor:
+      core-size: 4
+      max-size: 8
+      queue-capacity: 500
+    email:
+      from: ${MAIL_FROM:no-reply@educenter.local}
+      app-url: ${FRONTEND_ORIGIN:http://localhost:3000}
+
+springdoc:
+  # The typed frontend client (openapi-typescript) reads application/json responses.
+  default-produces-media-type: application/json
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  pattern:
+    level: "%5p [%X{correlationId:-}]"
+  file:
+    name: ${LOG_FILE:logs/edu-center.log}
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 7

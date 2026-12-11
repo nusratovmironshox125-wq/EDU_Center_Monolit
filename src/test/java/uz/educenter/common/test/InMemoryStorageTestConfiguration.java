@@ -1,0 +1,19 @@
+package uz.educenter.common.test;
+
+import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Primary;
+import uz.educenter.common.storage.InMemoryFileStorage;
+
+/**
+ * Replaces the local disk storage with an in-memory store in service integration tests.
+ */
+@TestConfiguration(proxyBeanMethods = false)
+public class InMemoryStorageTestConfiguration {
+
+    @Bean
+    @Primary
+    public InMemoryFileStorage inMemoryFileStorage() {
+        return new InMemoryFileStorage();
+    }
+}

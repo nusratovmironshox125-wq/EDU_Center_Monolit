@@ -1,0 +1,18 @@
+# Integration tests: PostgreSQL from Testcontainers, no Redis, no mail server, schedulers off.
+spring:
+  cache:
+    type: simple
+
+educenter:
+  billing:
+    schedulers-enabled: false
+  insight:
+    risk-enabled: false
+  learning:
+    quiz-auto-submit-enabled: false
+  media:
+    progress-flush-enabled: false
+
+logging:
+  file:
+    name: target/test.log
