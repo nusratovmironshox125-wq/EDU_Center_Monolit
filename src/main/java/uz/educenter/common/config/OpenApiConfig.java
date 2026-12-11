@@ -69,6 +69,11 @@ public class OpenApiConfig {
         return group("notification");
     }
 
+    @Bean
+    public GroupedOpenApi infoApi() {
+        return group("info");
+    }
+
     private static GroupedOpenApi group(String module) {
         return GroupedOpenApi.builder().group(module).packagesToScan(BASE_PACKAGE + module).build();
     }

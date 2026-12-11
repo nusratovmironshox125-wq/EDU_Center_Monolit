@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { api, unwrap } from '../api';
 import { useAuth, useUser, type Role } from '../auth/AuthContext';
 import { ROLE } from '../lib/format';
+import { TimeWeather } from './TimeWeather';
 
 const NAV: Record<Role, { to: string; label: string }[]> = {
   ADMIN: [
@@ -55,6 +56,7 @@ export function Layout() {
           ☰
         </button>
         <span className="brand">EDU Center</span>
+        <TimeWeather />
         <NavLink to="/notifications" className="bell" aria-label={`Xabarlar: ${unreadCount} ta o'qilmagan`}>
           🔔{unreadCount > 0 && <span className="count">{unreadCount}</span>}
         </NavLink>

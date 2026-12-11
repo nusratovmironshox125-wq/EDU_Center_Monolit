@@ -6,6 +6,7 @@ import type { paths as MediaPaths } from './schema/media';
 import type { paths as BillingPaths } from './schema/billing';
 import type { paths as InsightPaths } from './schema/insight';
 import type { paths as NotificationPaths } from './schema/notification';
+import type { paths as InfoPaths } from './schema/info';
 import { ApiError, authFetch } from './http';
 
 export { ApiError } from './http';
@@ -16,6 +17,7 @@ export type { components as Media } from './schema/media';
 export type { components as Billing } from './schema/billing';
 export type { components as Insight } from './schema/insight';
 export type { components as Notification } from './schema/notification';
+export type { components as Info } from './schema/info';
 
 // One typed client per module, generated from the backend's OpenAPI groups (npm run api:generate).
 // Absolute base: same origin as the page (Vite proxy in development, nginx in Docker).
@@ -28,6 +30,7 @@ export const api = {
   billing: createClient<BillingPaths>(options),
   insight: createClient<InsightPaths>(options),
   notification: createClient<NotificationPaths>(options),
+  info: createClient<InfoPaths>(options),
 };
 
 interface Envelope<T> {

@@ -19,7 +19,7 @@ Har bosqichning natijasi (artefakti) repozitoriyada bor: quyidagi jadvalda ko'rs
 | Talablar | 2-bo'lim: FR, BR, NFR jadvallari |
 | Loyihalash | 3-bo'lim, [`docs/solid.md`](docs/solid.md), [`docs/events.md`](docs/events.md), [`docs/adr/`](docs/adr) |
 | Amalga oshirish | `src/main/java`, `src/main/resources/db/migration`, `frontend/` |
-| Test | `src/test/java` (300 ta test), `frontend/src/**/*.test.tsx` |
+| Test | `src/test/java` (310 ta test), `frontend/src/**/*.test.tsx` |
 | Joylashtirish | `README.md`, `.env.example`, `docker-compose.yml`, `.run/` |
 | Qo'llab-quvvatlash | `CHANGELOG.md`, ADR'lar, loglar, `SlowServiceCallAspect` |
 
@@ -64,6 +64,7 @@ Kubernetes, ko'p filial rejimi.
 | PostgreSQL: jadval, indeks, FK, VIEW | `V1`–`V9` migratsiyalar, `group_refs`/`group_students` view'lari |
 | Spring IoC/DI, AOP | konstruktor injection, `SlowServiceCallAspect` |
 | Spring MVC, REST, JSON, Validation | controller'lar, `ApiResponse`, `GlobalExceptionHandler` |
+| REST client (`RestClient`) | `info`: vaqt (timeapi.io) va ob-havo (Open-Meteo) |
 | Spring Security, JWT, CORS, BCrypt | `SecurityConfig`, `JwtAuthenticationFilter`, `@PreAuthorize` |
 | Spring Data JPA: entity, relation, Specification, Pageable, auditing, `@Version` | barcha modullar |
 | Flyway | `src/main/resources/db/migration` |
@@ -114,6 +115,7 @@ Integratsion testlar uchun Testcontainers (haqiqiy PostgreSQL) ishlatiladi.
 | FR-20 | Hisobotlar: davomat foizi, o'rtacha baho, guruh statistikasi | insight |
 | FR-21 | Xavf radari: haftalik xavf bali, darajasi (yashil, sariq yoki qizil) va sabablari | insight |
 | FR-22 | Bildirishnomalar: email (FreeMarker HTML shablon) va ilova ichidagi ro'yxat | notification |
+| FR-23 | Saytda O'zbekiston vaqti (ishonchli tashqi serverdan) va Toshkent ob-havosi; server javob bermasa sayt ishlashda davom etadi | info |
 
 ### 2.2 Biznes qoidalari
 
@@ -183,6 +185,7 @@ React (Vite, :3000) ──/api, /files──▶ Spring Boot ilova :8080
                                        ├── billing       tarif, hisob, to'lov, chegirma, qarz, kvitansiya
                                        ├── insight       agregatlar, dashboardlar, xavf radari
                                        ├── notification  email va ilova ichidagi xabarlar
+                                       ├── info          O'zbekiston vaqti va ob-havo (tashqi serverlardan)
                                        ├── demo          dev profilida demo ma'lumotlar (Faker)
                                        └── common        javob formati, xatolar, xavfsizlik, voqealar, fayl saqlash, AOP
                                              │
@@ -204,7 +207,7 @@ Majburiy. Batafsil misollar va tekshiruvchi testlar: [`docs/solid.md`](docs/soli
 | Tamoyil | Loyihada |
 |---|---|
 | S | controller / service / repository / domain alohida; hisob-kitob `*Calculator`, `*Resolver` klasslarida; kesishuvchi masalalar filtr, advice va aspect'da |
-| O | `GradingScheme`, `RiskRule`, `NotificationSender`, `EventReaction`, `EventSubscriber` — yangi tur yangi klass bilan qo'shiladi |
+| O | `GradingScheme`, `RiskRule`, `NotificationSender`, `EventReaction`, `EventSubscriber`, `ExternalTimeSource`, `WeatherSource` — yangi tur yangi klass bilan qo'shiladi |
 | L | `GradingSchemeContractTest`, `FileStorageContractTest` barcha implementatsiyalarni bir xil tekshiradi |
 | I | `FileStorage` va `PresignedUrlProvider`, `UserDirectory` va `GroupDirectory`, `EventPublisher` — kichik interfeyslar |
 | D | controller → service interfeysi; `FileStorage`, `EventPublisher`, `Clock` bean'lari; faqat konstruktor injection |
@@ -312,6 +315,7 @@ EDU_Center_Monolit/
 | 8 | notification | voqealarga reaksiyalar, email (FreeMarker) va ilova ichidagi xabarlar |
 | 9 | frontend | React ilova (Telegram va WebSocket qismlarisiz) |
 | 10 | demo, hujjatlar | `DemoDataLoader`, README, TZ, SOLID, ADR |
+| 11 | info | saytda vaqt va ob-havo (ADR 0008) |
 
 ---
 
@@ -327,7 +331,7 @@ EDU_Center_Monolit/
 | Frontend | Vitest, Testing Library | login, menyu, sahifalar |
 | Qabul | 8.1-senariy bo'yicha qo'lda | butun tizim |
 
-Natija (2026-12-11): backend **300** test, frontend **23** test — hammasi o'tdi.
+Natija (2026-12-11): backend **310** test, frontend **25** test — hammasi o'tdi.
 Test nomlash: `method_condition_expectedResult`.
 
 ---

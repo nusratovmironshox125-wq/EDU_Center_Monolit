@@ -67,6 +67,7 @@ Yuqori darajadagi kod abstraksiyaga bog'liq, konkret klassga emas:
 | `EventPublisher` | `SpringEventPublisher` |
 | `UserDirectory`, `GroupDirectory` | `UserDirectoryService`, `GroupDirectoryService` |
 | `NotificationSender` | `InAppSender`, `EmailSender` |
+| `ExternalTimeSource`, `WeatherSource` | `TimeApiIoSource`, `OpenMeteoSource` (tashqi serverlar) |
 | `XService` | `XServiceImpl` (controller faqat interfeysni biladi) |
 | `java.time.Clock` | `Clock.systemUTC()`; testlarda `MutableClock` |
 

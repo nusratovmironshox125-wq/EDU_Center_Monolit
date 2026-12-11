@@ -16,3 +16,14 @@ educenter:
 logging:
   file:
     name: target/test.log
+
+# No real time or weather server in tests: an unreachable address, so the fallbacks are used at once.
+---
+educenter:
+  info:
+    time:
+      source-url: http://127.0.0.1:9/time?zone={zone}
+      timeout: 200ms
+    weather:
+      source-url: http://127.0.0.1:9/weather?lat={lat}&lon={lon}
+      timeout: 200ms

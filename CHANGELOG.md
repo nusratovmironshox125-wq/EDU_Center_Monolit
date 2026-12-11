@@ -2,6 +2,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/), versiyalash: [SemVer](https://semver.org/).
 
+## [2.1.0] — 2026-12-11
+
+### Added
+- Saytning yuqori panelida O'zbekiston vaqti (timeapi.io) va Toshkent ob-havosi (Open-Meteo) — ADR 0008.
+- `info` moduli: `GET /api/v1/time`, `GET /api/v1/weather` (RestClient, kesh, zaxira).
+
 ## [2.0.0] — 2026-12-11
 
 EDU_Centor mikroservis loyihasi modulli monolit sifatida qayta yozildi.

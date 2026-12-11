@@ -27,7 +27,7 @@ Har modul bir xil tuzilgan: `controller → service (interfeys) → service/impl
 
 ## Texnologiyalar
 
-Java 21 · Spring Boot 3.5 (Web, Validation, Data JPA, Security + JWT, Cache + Redis, Mail + FreeMarker, AOP,
+Java 21 · Spring Boot 3.5 (Web, RestClient, Validation, Data JPA, Security + JWT, Cache + Redis, Mail + FreeMarker, AOP,
 Scheduling, Async) · PostgreSQL · Flyway · springdoc-openapi · Lombok · MapStruct · Datafaker ·
 JUnit 5, Mockito, Testcontainers · React 19, TypeScript, Vite.
 
@@ -102,7 +102,7 @@ mvnw.cmd test
 cd frontend && npm test
 ```
 
-Natija: backend 300 test, frontend 23 test.
+Natija: backend 310 test, frontend 25 test.
 
 ## Loyiha tuzilmasi
 
@@ -115,6 +115,7 @@ src/main/java/uz/educenter/
 ├── billing/        tarif, oylik hisob, to'lov, chegirma, qarz, kvitansiya, CSV
 ├── insight/        dashboardlar, hisobotlar, xavf radari
 ├── notification/   email va ilova ichidagi xabarlar
+├── info/           O'zbekiston vaqti va ob-havo (tashqi serverlardan)
 ├── demo/           demo ma'lumotlar (dev)
 └── common/         javob formati, xatolar, xavfsizlik, voqealar, fayl saqlash, AOP
 frontend/           React ilova

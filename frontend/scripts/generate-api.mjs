@@ -5,7 +5,7 @@ import { writeFileSync } from 'node:fs';
 import openapiTS, { astToString } from 'openapi-typescript';
 
 const base = process.env.API_DOCS_URL ?? 'http://localhost:8080';
-const modules = ['auth', 'academic', 'learning', 'media', 'billing', 'insight', 'notification'];
+const modules = ['auth', 'academic', 'learning', 'media', 'billing', 'insight', 'notification', 'info'];
 
 for (const service of modules) {
   const url = new URL(`/v3/api-docs/${service}`, base);

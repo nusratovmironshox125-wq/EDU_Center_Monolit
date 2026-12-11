@@ -121,6 +121,25 @@ input[type='checkbox'] {
   margin-right: auto;
 }
 
+.time-weather {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.time-weather small {
+  opacity: 0.8;
+}
+
+@media (max-width: 720px) {
+  .time-weather .weather,
+  .time-weather .clock small {
+    display: none;
+  }
+}
+
 .topbar .who {
   display: flex;
   flex-direction: column;
